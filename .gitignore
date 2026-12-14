@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+
+# Local audit screenshots stay local. The four README screenshots are stored
+# encoded in data/screenshots-base64.json (see README "Encoded assets").
+screenshots/
+
+# Decoded at predev/prebuild from data/logos-base64.json and
+# data/screenshots-base64.json by scripts/decode-assets.mjs.
+public/logos/
+public/screenshots/

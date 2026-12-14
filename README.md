@@ -4,14 +4,17 @@
 
 Built for **Long Tail: a CoinGecko API Hackathon on Solana** (Superteam × CoinGecko), **Analytics, Data & Media** track, during the 1 to 15 December 2026 build window. This is a new product, written from scratch for the hackathon.
 
-**Live app:** _link added after deploy._ The screenshots below are served by the deployed app itself (see "Encoded assets" for why they are not image files in this repo).
+**Live app:** https://long-tail-radar-solana.vercel.app (live CoinGecko data, verified 15 Dec 2026). The screenshots below are served by the deployed app itself (see "Encoded assets" for why they are not image files in this repo).
 
 **Screenshots** (decoded at build time to `public/screenshots/`, served by the app at `/screenshots/<file>`):
 
-- Overview, radar scope and headline insight: `27-overview-app-1440-v11.png`
-- Editorial data bars and survival strip: `28-bars-app-1440-v11.png`
-- Token detail modal with price chart: `16-modal-app-1440-v8.png`
-- Overview on mobile: `27-overview-app-390-v11.png`
+![Overview, radar scope and headline insight](https://long-tail-radar-solana.vercel.app/screenshots/27-overview-app-1440-v11.png)
+
+![Editorial data bars and survival strip](https://long-tail-radar-solana.vercel.app/screenshots/28-bars-app-1440-v11.png)
+
+![Token detail modal with price chart](https://long-tail-radar-solana.vercel.app/screenshots/16-modal-app-1440-v8.png)
+
+![Overview on mobile](https://long-tail-radar-solana.vercel.app/screenshots/27-overview-app-390-v11.png)
 
 ## Screens
 
@@ -29,7 +32,7 @@ CoinGecko is the product's only market data source. All calls are server side (`
 | Endpoint | Purpose |
 |---|---|
 | `GET /coins/markets?vs_currency=usd&category=solana ecosystem&order=market_cap_desc&per_page=250&page=1..2&sparkline=true&price_change_percentage=24h,7d,30d` | The universe: top 500 Solana-ecosystem coins with price, market cap, rank, FDV, 24h volume, 24h/7d/30d change, ATH drawdown, 7 day sparkline |
-| `GET /coins/categories?order=market_cap_change_24h_desc` | Narrative rotation: strongest Solana relevant categories by market cap change, with volume as the conviction check |
+| `GET /coins/categories?order=market_cap_desc` | Narrative rotation: established Solana relevant categories ranked strongest first by 24h market cap change, with volume as the conviction check |
 | `GET /coins/list?include_platform=true` (snapshot script) | Maps CoinGecko coin ids to Solana mint addresses for the wallet cross-reference (`data/mints.json`) |
 
 From that universe the app filters the **long tail** (outside CoinGecko's global top 100, under $2B market cap, real 24h volume; stablecoins, wrapped and bridged assets, liquid staking receipts and tokenized stocks, ETFs and commodities excluded) and computes:

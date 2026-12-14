@@ -66,8 +66,8 @@ export async function getMarket(): Promise<MarketPayload> {
     }
     let categories: any[] = [];
     try {
-      const cats = await cg('/coins/categories?order=market_cap_change_24h_desc');
-      categories = cats.slice(0, 120).map((c: any) => ({
+      const cats = await cg('/coins/categories?order=market_cap_desc');
+      categories = cats.slice(0, 400).map((c: any) => ({
         id: c.id, name: c.name, market_cap: c.market_cap,
         market_cap_change_24h: c.market_cap_change_24h, volume_24h: c.volume_24h, top_3_coins: c.top_3_coins,
       }));

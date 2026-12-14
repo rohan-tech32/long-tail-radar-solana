@@ -606,8 +606,8 @@ export default function Page() {
                       aria-label={`Inspect ${t.name}, ${fmtUsd(t.total_volume)} traded in 24 hours`}>
                       <span className="who"><Tile t={t} /><span className="nm">{t.symbol.toUpperCase()}</span></span>
                       <span className="track">
-                        <span className="fill" style={{ width: pct + '%', '--fill': TIER_COLORS[t.tier.key] } as any}>{pct >= 90 ? lab : ''}</span>
-                        {pct < 90 && <span className="vlab" style={{ left: `calc(${pct}% + 10px)` }}>{lab}</span>}
+                        <span className="fill" style={{ width: pct + '%', '--fill': TIER_COLORS[t.tier.key] } as any}>{pct >= 60 ? lab : ''}</span>
+                        {pct < 60 && <span className="vlab" style={{ left: `calc(${pct}% + 10px)` }}>{lab}</span>}
                       </span>
                     </button>
                     );
@@ -618,7 +618,7 @@ export default function Page() {
 
               <div className="card">
                 <h2 className="sec">Where the money is going</h2>
-                <p className="desc">Groups of Solana tokens, ranked by how much their total value grew in 24 hours. The label at the end of each bar shows the growth and how much money traded in each group. It only lists groups that are growing.</p>
+                <p className="desc">Groups of Solana tokens, ranked from strongest to weakest by how much their total value moved in 24 hours. The label at the end of each bar shows the move and how much money traded in each group. A red bar means the group shrank today.</p>
                 <div>
                   {d.rotation.map((c: any, i: number) => {
                     const maxRot = Math.max(...d.rotation.map((r: any) => Math.abs(r.market_cap_change_24h)), 0.01);
@@ -628,8 +628,8 @@ export default function Page() {
                       <div className="barRow catRow" key={c.name}>
                         <span className="who"><span className="catsock"><Ic name={catIcon(c.name)} size={18} /></span><span className="nm">{c.name}</span></span>
                         <span className="track">
-                          <span className="fill" style={{ width: pct + '%', '--fill': c.market_cap_change_24h >= 0 ? '#0a8a55' : '#d92d20' } as any}>{pct >= 90 ? lab : ''}</span>
-                          {pct < 90 && <span className="vlab" style={{ left: `calc(${pct}% + 10px)` }}>{lab}</span>}
+                          <span className="fill" style={{ width: pct + '%', '--fill': c.market_cap_change_24h >= 0 ? '#0a8a55' : '#d92d20' } as any}>{pct >= 60 ? lab : ''}</span>
+                          {pct < 60 && <span className="vlab" style={{ left: `calc(${pct}% + 10px)` }}>{lab}</span>}
                         </span>
                       </div>
                     );
@@ -867,7 +867,7 @@ export default function Page() {
                   <li><Ic name="alert" size={24} /><span>If live data fails or is too slow, the app shows the labelled snapshot. Old numbers are never shown as new.</span></li>
                   <li><Ic name="wallet" size={24} /><span>Wallet check reads the wallet live from the Solana network: SOL balance plus all token accounts. Read only. No signing, no keys, nothing stored. Tokens with no CoinGecko price are listed with no price. Values are never made up.</span></li>
                   <li><Ic name="eye" size={24} /><span>Token logos are the real CoinGecko coin images, fetched at build time and served from this site, so they render offline. They belong to each token project and are shown so you can recognize the token. A letter tile appears only when a logo is missing.</span></li>
-                  <li><Ic name="chart" size={24} /><span>Token groups come from CoinGecko, filtered to Solana groups worth over $50M. The list only shows groups that are growing, so that is all the panel claims.</span></li>
+                  <li><Ic name="chart" size={24} /><span>Token groups come from CoinGecko, filtered to established groups worth over $50M. The panel ranks the strongest groups first. On a red day most groups shrink, and the red bars say so plainly.</span></li>
                 </ul>
               </section>
             </div>

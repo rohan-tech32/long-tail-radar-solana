@@ -18,6 +18,7 @@ export type MarketPayload = {
   note: string;
   markets: any[];
   categories: any[];
+  categoriesLive: boolean;
 };
 
 const KEY = process.env.COINGECKO_API_KEY || '';
@@ -65,18 +66,19 @@ export async function getMarket(): Promise<MarketPayload> {
       markets.push(...rows.map(trim));
     }
     let categories: any[] = [];
+    let categoriesLive = true;
     try {
       const cats = await cg('/coins/categories?order=market_cap_desc');
       categories = cats.slice(0, 400).map((c: any) => ({
         id: c.id, name: c.name, market_cap: c.market_cap,
         market_cap_change_24h: c.market_cap_change_24h, volume_24h: c.volume_24h, top_3_coins: c.top_3_coins,
       }));
-    } catch { categories = (snapshot as any).categories; }
+    } catch { categories = (snapshot as any).categories; categoriesLive = false; }
     const payload: MarketPayload = {
       mode: 'live', keyed: Boolean(KEY), fetchedAt: new Date().toISOString(),
       snapshotCapturedAt: (snapshot as any).capturedAt,
       note: 'Live CoinGecko data. The API key is configured on the server and never reaches the browser.',
-      markets: markets.map((m: any) => ({ ...m, mint: mintByCoinId[m.id] })), categories,
+      markets: markets.map((m: any) => ({ ...m, mint: mintByCoinId[m.id] })), categories, categoriesLive,
     };
     cache = { at: Date.now(), payload };
     return payload;
@@ -85,7 +87,7 @@ export async function getMarket(): Promise<MarketPayload> {
       mode: 'snapshot', keyed: Boolean(KEY), fetchedAt: new Date().toISOString(),
       snapshotCapturedAt: (snapshot as any).capturedAt,
       note: 'Demo snapshot. Real public CoinGecko data captured 14 Dec 2026 at 21:41 WIB (UTC+7). This is not live data. Set COINGECKO_API_KEY in the server environment to switch to live automatically.',
-      markets: (snapshot as any).markets.map((m: any) => ({ ...m, mint: mintByCoinId[m.id] })), categories: (snapshot as any).categories,
+      markets: (snapshot as any).markets.map((m: any) => ({ ...m, mint: mintByCoinId[m.id] })), categories: (snapshot as any).categories, categoriesLive: false,
     };
   }
 }

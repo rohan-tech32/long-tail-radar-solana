@@ -618,7 +618,7 @@ export default function Page() {
 
               <div className="card">
                 <h2 className="sec">Where the money is going</h2>
-                <p className="desc">Groups of Solana tokens, ranked from strongest to weakest by how much their total value moved in 24 hours. The label at the end of each bar shows the move and how much money traded in each group. A red bar means the group shrank today.</p>
+                <p className="desc">Groups of Solana tokens, ranked from strongest to weakest by how much their total value moved in 24 hours. The label at the end of each bar shows the move and how much money traded in each group. A red bar means the group shrank today.{market && market.categoriesLive === false ? ' Group data is from the labelled snapshot because the live group feed did not answer.' : ''}</p>
                 <div>
                   {d.rotation.map((c: any, i: number) => {
                     const maxRot = Math.max(...d.rotation.map((r: any) => Math.abs(r.market_cap_change_24h)), 0.01);

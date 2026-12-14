@@ -38,6 +38,9 @@ test('universe excludes tokenized stocks, bridged assets, staked SOL and euro st
   assert.equal(isLongTail({ ...base, symbol: 'eurcv', name: 'EUR CoinVertible', id: 'societe-generale-forge-eurcv' }), false);
   assert.equal(isLongTail({ ...base, symbol: 'cash', name: 'CASH', id: 'cash-4' }), false);
   assert.equal(isLongTail({ ...base, symbol: 'xaut0', name: 'Tether Gold Tokens', id: 'tether-gold-tokens' }), false);
+  assert.equal(isLongTail({ ...base, symbol: 'dgld', name: 'Digital Gold', id: 'gold-token-sa-dgld-tokenized-gold' }), false);
+  assert.equal(isLongTail({ ...base, symbol: 'sbc', name: 'Stable Coin', id: 'stable-coin-2' }), false);
+  assert.equal(isLongTail({ ...base, symbol: 'audd', name: 'Australian Digital Dollar', id: 'novatti-australian-digital-dollar' }), false);
   const tokens = snapshot.markets.filter(isLongTail);
   assert.equal(tokens.some(t => /(xstock|ondo|bridged|staked sol|tokenized)/i.test(t.name)), false);
 });

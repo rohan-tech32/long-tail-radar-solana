@@ -4,7 +4,7 @@ Paste-ready English text for the Superteam Earn form. Fill the video link after 
 
 **Project name:** Long Tail Radar
 
-**Tagline:** One radar screen for Solana's small tokens. Survival and risk scores for more than 270 tokens outside the top 100, token group trends, and a read only wallet check, powered by the CoinGecko API and the Solana network.
+**Tagline:** One radar screen for Solana's small tokens. Survival and risk scores for hundreds of tokens outside the top 100, token group trends, and a read only wallet check, powered by the CoinGecko API and the Solana network.
 
 **Live app:** https://long-tail-radar-solana.vercel.app
 **GitHub repo:** https://github.com/rohan-tech32/long-tail-radar-solana

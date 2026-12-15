@@ -652,7 +652,7 @@ export default function Page() {
         {market && d && view === 'explorer' && (
           <div className="screen"><section className="panel">
             <h2 className="ptitle"><Ic name="explorer" size={30} />Token explorer</h2>
-            <p className="psub">Search, filter and sort all 270 small tokens. <b>Survival</b> asks whether a token can
+            <p className="psub">Search, filter and sort all {tokens.length} small tokens. <b>Survival</b> asks whether a token can
               keep trading tomorrow. <b>Risk</b> asks how hard it can hurt you today. Both scores run from 0 to
               100. Click any row to see all the numbers. Press Enter in the search box to open the first match.</p>
             <div className="controls">

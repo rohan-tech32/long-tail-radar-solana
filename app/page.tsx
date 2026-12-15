@@ -295,7 +295,7 @@ function RadarScope({ tokens, topByVol, selectedId, pulseId, onPick, tipProps }:
 type View = 'overview' | 'explorer' | 'wallet' | 'method';
 const VIEWS: [View, string, string][] = [
   ['overview', 'The Deep', 'deep'], ['explorer', 'Token Explorer', 'explorer'],
-  ['wallet', 'Wallet Check', 'wallet'], ['method', 'Methodology', 'method'],
+  ['wallet', 'Wallet Check', 'wallet'], ['method', 'How it works', 'method'],
 ];
 
 export default function Page() {
@@ -801,7 +801,7 @@ export default function Page() {
         {market && d && view === 'method' && (
           <div className="screen">
             <section className="panel">
-              <h2 className="ptitle"><Ic name="method" size={30} />Methodology</h2>
+              <h2 className="ptitle"><Ic name="method" size={30} />How it works</h2>
               <p className="psub">Nothing is hidden. Every number here is simple math on public CoinGecko data. The formulas are printed in full below. Scores help you look around. They are not financial advice. They do not tell you to buy or sell.</p>
               <div className="chips">
                 <span className="chip"><Ic name="layers" size={19} />Tokens today<span className="val">{tokens.length} tokens</span></span>
@@ -847,7 +847,7 @@ export default function Page() {
                 </ul>
               </section>
               <section className="panel">
-                <h2 className="ptitle" style={{ fontSize: 22 }}><Ic name="layers" size={28} />What counts as the tail</h2>
+                <h2 className="ptitle" style={{ fontSize: 22 }}><Ic name="layers" size={28} />Which tokens are included</h2>
                 <ul className="rulelist">
                   <li><Ic name="check" size={24} /><span>Solana tokens listed by CoinGecko, outside the global top 100 biggest coins.</span></li>
                   <li><Ic name="check" size={24} /><span>Total value under $2B, with some trading in the last 24 hours.</span></li>
@@ -877,7 +877,7 @@ export default function Page() {
 
       <footer>
         Long Tail Radar. {live ? 'Live data from the CoinGecko API.' : 'Snapshot data from the CoinGecko API, captured 14 Dec 2026 at 21:41 WIB (UTC+7).'} Token logos shown for identification, source CoinGecko.<br />
-        Survival and risk scores are documented in Methodology. Not financial advice.
+        Survival and risk scores are explained in How it works. Not financial advice.
       </footer>
 
       {selected && <TokenModal t={selected} copied={copied}

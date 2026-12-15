@@ -21,7 +21,7 @@ Built for **Long Tail: a CoinGecko API Hackathon on Solana** (Superteam × CoinG
 1. **The Deep (overview)**. A real radar scope is the hero: every token is a blip, distance from the center is survival, position around the circle is risk order, blip size is 24h volume and color is the tier. A rotating sweep lights blips as it passes. Around it: an automatic headline insight with why it matters, four KPIs, a click to inspect detail card, a Find on radar search, the survival tier strip, top 10 volume bars with real logos, narrative rotation from CoinGecko categories, and winners vs losers.
 2. **Token explorer**. search, filter and sort the whole long tail universe with an honest showing X of N count and load more. Click any token for its score breakdown, sparkline, turnover and drawdown.
 3. **Wallet check**. paste any Solana address; holdings are read live from Solana mainnet RPC and graded for long tail exposure and risk.
-4. **Methodology**. the scoring formulas and data labelling, in plain language.
+4. **How it works**. the scoring formulas and data labelling, in plain language.
 
 Build history, version by version: [`CHANGELOG.md`](CHANGELOG.md).
 

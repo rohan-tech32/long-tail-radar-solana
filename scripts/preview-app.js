@@ -683,7 +683,7 @@ function methodHtml() {
   const rule = (icon, text) => `<li>${ic(icon, 24)}<span>${text}</span></li>`;
   return `<div class="screen">
   <section class="panel">
-    <h2 class="ptitle">${ic('method', 30)}Methodology</h2>
+    <h2 class="ptitle">${ic('method', 30)}How it works</h2>
     <p class="psub">Nothing is hidden. Every number here is simple math on public CoinGecko data. The formulas are printed in full below. Scores help you look around. They are not financial advice. They do not tell you to buy or sell.</p>
     <div class="chips">
       <span class="chip">${ic('layers', 19)}Tokens today<span class="val">${tokens.length} tokens</span></span>
@@ -725,7 +725,7 @@ function methodHtml() {
       </ul>
     </section>
     <section class="panel">
-      <h2 class="ptitle" style="font-size:22px">${ic('layers', 28)}What counts as the tail</h2>
+      <h2 class="ptitle" style="font-size:22px">${ic('layers', 28)}Which tokens are included</h2>
       <ul class="rulelist">
         ${rule('check', 'Solana tokens listed by CoinGecko, outside the global top 100 biggest coins.')}
         ${rule('check', 'Total value under $2B, with some trading in the last 24 hours.')}
@@ -940,7 +940,7 @@ function closeModal() {
 
 /* ---------- shell and render ---------- */
 const VIEWS = [['overview', 'The Deep', 'deep'], ['explorer', 'Token Explorer', 'explorer'],
-  ['wallet', 'Wallet Check', 'wallet'], ['method', 'Methodology', 'method']];
+  ['wallet', 'Wallet Check', 'wallet'], ['method', 'How it works', 'method']];
 function shellHtml() {
   return `<header class="top">
       <div class="logo" aria-hidden="true"><i></i><b></b></div>
@@ -954,7 +954,7 @@ function shellHtml() {
     </nav>
     <main id="screen"></main>
     <footer>Long Tail Radar. Snapshot data from the CoinGecko API, captured 14 Dec 2026 at 21:41 WIB (UTC+7). Token logos shown for identification, source CoinGecko.<br>
-    Survival and risk scores are documented in Methodology. Not financial advice.</footer>
+    Survival and risk scores are explained in How it works. Not financial advice.</footer>
     <div class="tooltip hidden" id="tooltip" role="tooltip"></div>`;
 }
 function countUp() {

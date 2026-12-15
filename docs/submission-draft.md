@@ -17,6 +17,6 @@ Everyone watches the top 100 coins. The money, and the danger, is in the small t
 
 **How Solana is used:** Real reads from the live Solana network. Wallet check reads the SOL balance and all token accounts, for both token programs, matches each held token to a CoinGecko coin, and reports the share in small tokens, the overall risk, and the share in the riskiest group. Read only. No signing, no keys, nothing stored. Tokens with no CoinGecko price are shown with no price. Values are never made up.
 
-**Built during the hackathon:** New product written from scratch during the 1 to 15 December 2026 window (Next.js + React + TypeScript + Tailwind + GSAP). Scoring formulas are documented in the app under Methodology and covered by unit tests.
+**Built during the hackathon:** New product written from scratch during the 1 to 15 December 2026 window (Next.js + React + TypeScript + Tailwind + GSAP). Scoring formulas are documented in the app under How it works and covered by unit tests.
 
 **Team:** rohan. X: @VoTanjirou
